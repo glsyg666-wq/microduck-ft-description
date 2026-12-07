@@ -1,0 +1,42 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+========================================================================================
+
+This repository contains parametric SolidWorks CAD reconstructions, a 3D-printable
+zero-pose calibration fixture, an exported ROS URDF robot description package
+(including binary STL meshes), and verification documentation for the MicroDuck
+Feetech (HD-1910) variant ("MicroDuck-FT").
+
+License
+-------
+Because the 3D CAD models, exported STL meshes, and URDF geometry are derivative
+works of upstream MicroDuck 3D models, all CAD files (`cad/`), URDF/STL description
+assets (`microduck_ft_config2_description/`), and documentation (`docs/`, `README.md`)
+in this repository are licensed under:
+
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0)
+
+Full license text:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Summary (not a substitute for the legal code):
+  - Attribution (BY): You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made.
+  - NonCommercial (NC): You may not use the material for commercial purposes.
+  - ShareAlike (SA): If you remix, transform, or build upon the material, you
+    must distribute your contributions under the same license as the original.
+
+Upstream Attribution & Lineage
+------------------------------
+- Pollen Robotics — Microduck hardware & simulation models
+  https://github.com/pollen-robotics/microduck
+  https://github.com/pollen-robotics/microduck_rl
+- 机械行者Bobo & fanhao375 — Microduck Feetech (HD-1910) SolidWorks CAD v2.1 & replica
+  https://github.com/fanhao375/microduck-replica-cad
+  https://github.com/fanhao375/microduck-replica
+- XGO-Duck — One-piece rounded foot sole profile reference (XGOduck V5)
+  https://github.com/Xgorobot/xgoduck_hardware
+- adityakamath — ROS microduck_description (joint naming / limit conventions reference)
+  https://github.com/adityakamath/microduck_description
+- ROS SolidWorks to URDF Exporter (SW2URDF 1.6.1)
+  https://github.com/ros/solidworks_urdf_exporter/releases/tag/1.6.1

@@ -1,0 +1,20 @@
+<package format="2">
+  <name>microduck_ft_config2_description</name>
+  <version>1.0.0</version>
+  <description>
+    <p>URDF Description package for MicroDuck-FT (Configuration 2)</p>
+    <p>Contains URDF, binary STL meshes, RViz/Gazebo launch and config files
+    exported from the parametric SolidWorks 2025 reconstruction.</p>
+  </description>
+  <maintainer email="225132596+glsyg666-wq@users.noreply.github.com">Minghang Wang</maintainer>
+  <license>CC-BY-NC-SA-4.0</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roslaunch</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>rviz</depend>
+  <depend>joint_state_publisher_gui</depend>
+  <depend>gazebo</depend>
+  <export>
+    <architecture_independent />
+  </export>
+</package>

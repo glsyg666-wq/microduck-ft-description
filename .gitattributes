@@ -1,0 +1,28 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Preserve exact byte-for-byte SHA-256 of the verified exported URDF across OSes
+microduck_ft_config2_description/urdf/microduck_ft_config2_description.urdf -text
+
+# Keep XML/YAML/CMake/Markdown/HTML/CSV with LF
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.launch text eol=lf
+*.rviz text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.csv text eol=lf
+CMakeLists.txt text eol=lf
+
+# Binary CAD, mesh, and image assets
+*.SLDPRT binary
+*.SLDASM binary
+*.SLDDRW binary
+*.sldmat text eol=crlf
+*.STL binary
+*.stl binary
+*.png binary
+*.jpg binary
+*.webp binary

@@ -1,0 +1,930 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="microduck_ft_config2_description">
+  <link
+    name="base_link" />
+  <link
+    name="trunk_base">
+    <inertial>
+      <origin
+        xyz="-0.0240007807704397 -1.99848531309505E-05 -0.000832879793927497"
+        rpy="0 0 0" />
+      <mass
+        value="0.206995470611038" />
+      <inertia
+        ixx="0.000157184137741524"
+        ixy="-4.18826446717637E-08"
+        ixz="-3.96441796919149E-05"
+        iyy="0.00019138130795386"
+        iyz="2.98147178016444E-08"
+        izz="0.000136865503047502" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/trunk_base.STL" />
+      </geometry>
+      <material
+        name="trunk_base_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/trunk_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="floating_base"
+    type="fixed">
+    <origin
+      xyz="0 0 0.105"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="trunk_base" />
+  </joint>
+  <link
+    name="yaw2roll_left">
+    <inertial>
+      <origin
+        xyz="0.00262241076986717 4.98343470395815E-06 -0.0170365670285711"
+        rpy="0 0 0" />
+      <mass
+        value="0.02970102566776" />
+      <inertia
+        ixx="4.61456247778323E-06"
+        ixy="1.00148997357995E-14"
+        ixz="-6.21990172075195E-08"
+        iyy="5.55253941150175E-06"
+        iyz="-2.26440358351207E-14"
+        izz="3.08063086431238E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw2roll_left.STL" />
+      </geometry>
+      <material
+        name="yaw2roll_left_material">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw2roll_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_hip_yaw"
+    type="revolute">
+    <origin
+      xyz="0.00599999956472 0.01749999999417 -0.005"
+      rpy="0 0 0" />
+    <parent
+      link="trunk_base" />
+    <child
+      link="yaw2roll_left" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.436332312998582"
+      upper="0.523598775598299"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="hip_left">
+    <inertial>
+      <origin
+        xyz="-0.00996800580703577 0.0161064399945709 -3.01931866997255E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00863065566833689" />
+      <inertia
+        ixx="9.10325237010211E-07"
+        ixy="5.56178139893586E-07"
+        ixz="1.45663653331604E-14"
+        iyy="1.25449045427305E-06"
+        iyz="-1.48831867943215E-15"
+        izz="1.61863059002598E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/hip_left.STL" />
+      </geometry>
+      <material
+        name="hip_left_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/hip_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_hip_roll"
+    type="revolute">
+    <origin
+      xyz="0.01670382446355 4.98338212999785E-06 -0.0125"
+      rpy="0 0 0" />
+    <parent
+      link="yaw2roll_left" />
+    <child
+      link="hip_left" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.383972435438752"
+      upper="0.383972435438752"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="upper_leg_left">
+    <inertial>
+      <origin
+        xyz="-0.00555972708051601 0.0119941027551515 -0.023461423643786"
+        rpy="0 0 0" />
+      <mass
+        value="0.0521590884315771" />
+      <inertia
+        ixx="2.00814549947737E-05"
+        ixy="1.52996345294192E-07"
+        ixz="-7.07170181966764E-07"
+        iyy="2.0833799286154E-05"
+        iyz="-8.04429379570038E-07"
+        izz="7.81732371621873E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/upper_leg_left.STL" />
+      </geometry>
+      <material
+        name="upper_leg_left_material">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/upper_leg_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_hip_pitch"
+    type="revolute">
+    <origin
+      xyz="-0.0185 0.02520431201924 -3.01934329000053E-06"
+      rpy="0 0 0" />
+    <parent
+      link="hip_left" />
+    <child
+      link="upper_leg_left" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.570796326795"
+      upper="1.57079632679479"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="leg_left">
+    <inertial>
+      <origin
+        xyz="-2.08117779403095E-05 0.00831373783548401 -0.029060411205383"
+        rpy="0 0 0" />
+      <mass
+        value="0.027007934554213" />
+      <inertia
+        ixx="7.96243075702435E-06"
+        ixy="1.95676429208148E-09"
+        ixz="-3.72118535924662E-09"
+        iyy="6.982204689408E-06"
+        iyz="1.52996609174895E-06"
+        izz="2.64208638670701E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/leg_left.STL" />
+      </geometry>
+      <material
+        name="leg_left_material">
+        <color
+          rgba="0.333333333333333 0.333333333333333 0.333333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/leg_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_knee"
+    type="revolute">
+    <origin
+      xyz="6.82841643700194E-05 -0.00339487154156 -0.0418856243509"
+      rpy="0 0 0" />
+    <parent
+      link="upper_leg_left" />
+    <child
+      link="leg_left" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.5707963267949"
+      upper="1.5707963267949"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="ankle_left">
+    <inertial>
+      <origin
+        xyz="0.00847472657973725 -0.0144624089856884 -0.0148408792535846"
+        rpy="0 0 0" />
+      <mass
+        value="0.0371314191443395" />
+      <inertia
+        ixx="7.72676812577756E-06"
+        ixy="-3.64081088378545E-08"
+        ixz="-2.45230635048603E-07"
+        iyy="1.08623390254741E-05"
+        iyz="8.73189415805218E-08"
+        izz="1.51629711810187E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/ankle_left.STL" />
+      </geometry>
+      <material
+        name="ankle_left_material">
+        <color
+          rgba="1 0.219607843137255 0.184313725490196 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/ankle_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_ankle"
+    type="revolute">
+    <origin
+      xyz="-2.74850655899994E-05 0.0248999939 -0.04193922311161"
+      rpy="0 0 0" />
+    <parent
+      link="leg_left" />
+    <child
+      link="ankle_left" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.57079632679489"
+      upper="1.5707963267949"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="neck">
+    <inertial>
+      <origin
+        xyz="-1.08246744900953E-15 -0.014146607926311 0.0249999999999968"
+        rpy="0 0 0" />
+      <mass
+        value="0.0429917388335653" />
+      <inertia
+        ixx="2.01404537795607E-05"
+        ixy="-3.39773212983086E-22"
+        ixz="3.50276298460795E-22"
+        iyy="1.91729439801079E-05"
+        iyz="-1.27399637347983E-21"
+        izz="3.58679941906405E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/neck.STL" />
+      </geometry>
+      <material
+        name="neck_material">
+        <color
+          rgba="0.333333333333333 0.333333333333333 0.333333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/neck.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="neck_pitch"
+    type="revolute">
+    <origin
+      xyz="0.02599144436605 0.0145 0.03214155071056"
+      rpy="0 0 0" />
+    <parent
+      link="trunk_base" />
+    <child
+      link="neck" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.5707963267949"
+      upper="1.0471975511966"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="neck_pitch">
+    <inertial>
+      <origin
+        xyz="-1.56766902801222E-10 -0.0144999997037053 0.0129703622209707"
+        rpy="0 0 0" />
+      <mass
+        value="0.00810995034446187" />
+      <inertia
+        ixx="1.3826673767588E-06"
+        ixy="5.9377084837464E-15"
+        ixz="-2.90785252910798E-15"
+        iyy="7.23695094542873E-07"
+        iyz="-1.25582154704906E-14"
+        izz="1.23604841164254E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/neck_pitch.STL" />
+      </geometry>
+      <material
+        name="neck_pitch_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/neck_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="head_pitch"
+    type="revolute">
+    <origin
+      xyz="0 0 0.05"
+      rpy="0 0 0" />
+    <parent
+      link="neck" />
+    <child
+      link="neck_pitch" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.5707963267949"
+      upper="1.5707963267949"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="yaw_roll_motion">
+    <inertial>
+      <origin
+        xyz="-0.000228245337982369 -0.00538028025129956 0.0136036389390809"
+        rpy="0 0 0" />
+      <mass
+        value="0.0325683083606293" />
+      <inertia
+        ixx="4.71610321466316E-06"
+        ixy="1.0153583017336E-07"
+        ixz="-3.0648004502506E-09"
+        iyy="4.89676946885263E-06"
+        iyz="1.01766915624608E-07"
+        izz="6.28086093298805E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw_roll_motion.STL" />
+      </geometry>
+      <material
+        name="yaw_roll_motion_material">
+        <color
+          rgba="0.596078431372549 1 0.403921568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw_roll_motion.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="head_yaw"
+    type="revolute">
+    <origin
+      xyz="0 -0.01450000000583 0.01897304928944"
+      rpy="0 0 0" />
+    <parent
+      link="neck_pitch" />
+    <child
+      link="yaw_roll_motion" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.96705972839036"
+      upper="2.96705972839036"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="jaw_soft">
+    <inertial>
+      <origin
+        xyz="0.0296808179741143 0.00216881463149553 0.00774428483821532"
+        rpy="0 0 0" />
+      <mass
+        value="0.156691818049131" />
+      <inertia
+        ixx="0.000113447667617267"
+        ixy="-4.80133881977145E-06"
+        ixz="-2.77557849199406E-05"
+        iyy="0.00021635587371519"
+        iyz="5.77288680778469E-07"
+        izz="0.000266670978926017" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/jaw_soft.STL" />
+      </geometry>
+      <material
+        name="jaw_soft_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/jaw_soft.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="head_roll"
+    type="revolute">
+    <origin
+      xyz="-0.0179000004 0 0.01302695071056"
+      rpy="0 0 0" />
+    <parent
+      link="yaw_roll_motion" />
+    <child
+      link="jaw_soft" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-0.436332312998604"
+      upper="0.436332312998561"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="jaw">
+    <inertial>
+      <origin
+        xyz="0.0304168736117054 -0.00192655796511252 -0.013730655387539"
+        rpy="0 0 0" />
+      <mass
+        value="0.0360748021981752" />
+      <inertia
+        ixx="3.11274913217284E-05"
+        ixy="-2.28759874799475E-06"
+        ixz="2.14370127603416E-06"
+        iyy="9.40483018511809E-06"
+        iyz="1.04703792478562E-06"
+        izz="3.81369233028275E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/jaw.STL" />
+      </geometry>
+      <material
+        name="jaw_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/jaw.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="jaw"
+    type="revolute">
+    <origin
+      xyz="0.01777452697448 -0.00037243710749 0.00288684444643"
+      rpy="0 0 0" />
+    <parent
+      link="jaw_soft" />
+    <child
+      link="jaw" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="0.5"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="yaw2roll_right">
+    <inertial>
+      <origin
+        xyz="0.00262241076986728 4.98343470397797E-06 -0.0170365670285711"
+        rpy="0 0 0" />
+      <mass
+        value="0.02970102566776" />
+      <inertia
+        ixx="4.61456247778323E-06"
+        ixy="1.00149000430974E-14"
+        ixz="-6.21990172075196E-08"
+        iyy="5.55253941150175E-06"
+        iyz="-2.26440357238299E-14"
+        izz="3.08063086431238E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw2roll_right.STL" />
+      </geometry>
+      <material
+        name="yaw2roll_right_material">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/yaw2roll_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_hip_yaw"
+    type="revolute">
+    <origin
+      xyz="0.00599999956472 -0.01750000000583 -0.005"
+      rpy="0 0 0" />
+    <parent
+      link="trunk_base" />
+    <child
+      link="yaw2roll_right" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.436332312998582"
+      upper="0.523598775598299"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="hip_right">
+    <inertial>
+      <origin
+        xyz="-0.00996800580703563 -0.0161064399945709 3.01931866996786E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00863065566833689" />
+      <inertia
+        ixx="9.10325237010211E-07"
+        ixy="-5.56178139893586E-07"
+        ixz="-1.4566365456152E-14"
+        iyy="1.25449045427305E-06"
+        iyz="-1.48831879073737E-15"
+        izz="1.61863059002598E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/hip_right.STL" />
+      </geometry>
+      <material
+        name="hip_right_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/hip_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_hip_roll"
+    type="revolute">
+    <origin
+      xyz="0.01670382446355 4.98338213000132E-06 -0.0125"
+      rpy="0 0 0" />
+    <parent
+      link="yaw2roll_right" />
+    <child
+      link="hip_right" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.383972435438752"
+      upper="0.383972435438752"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="upper_leg_right">
+    <inertial>
+      <origin
+        xyz="-0.00555519703640639 -0.0119471772779454 -0.0234624965796931"
+        rpy="0 0 0" />
+      <mass
+        value="0.0521590883290461" />
+      <inertia
+        ixx="2.01491247577157E-05"
+        ixy="-1.66935416010199E-07"
+        ixz="-7.04802177803453E-07"
+        iyy="2.0833799241429E-05"
+        iyz="8.49492027616139E-07"
+        izz="7.88444833475432E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/upper_leg_right.STL" />
+      </geometry>
+      <material
+        name="upper_leg_right_material">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/upper_leg_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_hip_pitch"
+    type="revolute">
+    <origin
+      xyz="-0.0185 -0.02520431201924 3.01934329000053E-06"
+      rpy="0 0 0" />
+    <parent
+      link="hip_right" />
+    <child
+      link="upper_leg_right" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57079632679493"
+      upper="1.57079632679487"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="leg_right">
+    <inertial>
+      <origin
+        xyz="2.08115185650339E-05 -0.00831373783548521 -0.0290604111915194"
+        rpy="0 0 0" />
+      <mass
+        value="0.027007934554213" />
+      <inertia
+        ixx="7.96243075251825E-06"
+        ixy="1.95674473228138E-09"
+        ixz="3.72114344550507E-09"
+        iyy="6.98220468479912E-06"
+        iyz="-1.52996609069745E-06"
+        izz="2.64208638660423E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/leg_right.STL" />
+      </geometry>
+      <material
+        name="leg_right_material">
+        <color
+          rgba="0.333333333333333 0.333333333333333 0.333333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/leg_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_knee"
+    type="revolute">
+    <origin
+      xyz="7.63715186700153E-05 0.0042 -0.04188561038571"
+      rpy="0 0 0" />
+    <parent
+      link="upper_leg_right" />
+    <child
+      link="leg_right" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.5707963267949"
+      upper="1.5707963267949"
+      effort="1"
+      velocity="10" />
+  </joint>
+  <link
+    name="ankle_right">
+    <inertial>
+      <origin
+        xyz="0.00657876274607654 0.0145069321026329 -0.0151587085825966"
+        rpy="0 0 0" />
+      <mass
+        value="0.0392729076300927" />
+      <inertia
+        ixx="7.70660250286355E-06"
+        ixy="3.80316749943276E-08"
+        ixz="6.15638259998039E-08"
+        iyy="1.08542083976056E-05"
+        iyz="-9.94787959677476E-08"
+        izz="1.5255460665922E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/ankle_right.STL" />
+      </geometry>
+      <material
+        name="ankle_right_material">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://microduck_ft_config2_description/meshes/ankle_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_ankle"
+    type="revolute">
+    <origin
+      xyz="2.74847321100058E-05 -0.0250999985 -0.04193922309375"
+      rpy="0 0 0" />
+    <parent
+      link="leg_right" />
+    <child
+      link="ankle_right" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57079632679489"
+      upper="1.5707963267949"
+      effort="1"
+      velocity="10" />
+  </joint>
+</robot>

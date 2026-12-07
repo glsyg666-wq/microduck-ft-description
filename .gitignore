@@ -1,0 +1,27 @@
+# SolidWorks temporary lock and backup files
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+*.SLDPRT.bak
+*.SLDASM.bak
+*.swjournal
+swxJRNL.swj
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# Python / ROS build artifacts
+__pycache__/
+*.py[cod]
+build/
+devel/
+install/
+log/
+
+# Local scratch & archives
+.work/
+*.zip

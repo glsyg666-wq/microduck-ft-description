@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" version="2008.03">
+  <curves id="curve0">
+    <point x="1" y="1" />
+    <point x="2" y="1" />
+  </curves>
+  <classification name="MicroDuck 配置2材料">
+    <material name="6061 Alloy" matid="1">
+      <physicalproperties>
+        <EX displayname="Elastic Modulus" value="0.69E+11" />
+        <NUXY displayname="Poisson's Ratio" value="0.33" />
+        <GXY displayname="Shear Modulus" value="0.26E+11" />
+        <ALPX displayname="Thermal Expansion Coefficient" value="0.24E-04" />
+        <DENS displayname="Density" value="0.27E+04" />
+        <KX displayname="Thermal Conductivity" value="0.17E+03" />
+        <C displayname="Specific Heat" value="0.13E+04" />
+        <SIGXT displayname="Tensile Strength" value="1.24084E+8" />
+        <SIGYLD displayname="Yield Strength" value="5.51485E+7" />
+      </physicalproperties>
+    </material>
+    <material name="PLA" matid="2">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1240" />
+      </physicalproperties>
+    </material>
+    <material name="等效 02_550_保留" matid="3">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1813.7737644813897" />
+      </physicalproperties>
+    </material>
+    <material name="等效 08_HAT基板-FT_参数化" matid="4">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="5413.3376491830577" />
+      </physicalproperties>
+    </material>
+    <material name="等效 20_镜头-FT_参数化" matid="5">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1780.2962692942249" />
+      </physicalproperties>
+    </material>
+    <material name="等效 27_Raspberry-Pi-Zero-2-W基板-FT_参数化" matid="6">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="4303.5956095452138" />
+      </physicalproperties>
+    </material>
+    <material name="等效 38_轴承16×22×4-FT_保留" matid="7">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="5683.4031218177352" />
+      </physicalproperties>
+    </material>
+    <material name="等效 ABS" matid="8">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1050" />
+      </physicalproperties>
+    </material>
+    <material name="等效 HD-1910-c001-dan" matid="9">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1394.4194339219544" />
+      </physicalproperties>
+    </material>
+    <material name="等效 HD-1910-c001-shuang" matid="10">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="1337.1193544972477" />
+      </physicalproperties>
+    </material>
+    <material name="等效 deep groove ball bearings gb_原配" matid="11">
+      <physicalproperties>
+        <DENS displayname="Mass density" value="6917.1144876060489" />
+      </physicalproperties>
+    </material>
+  </classification>
+</mstns:materials>

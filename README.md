@@ -1,6 +1,6 @@
 # MicroDuck-FT 参数化 SolidWorks 重建与 URDF 描述包
 
-本仓库整理了 **MicroDuck 飞特版（HD-1910 舵机方案，MicroDuck-FT）** 的 SolidWorks 2025 参数化特征重建总装、配套曲面零位定位托架，以及基于装配体 **配置 2** 导出的 ROS URDF 描述包（`microduck_ft_config2_description`）与核对文档。
+本仓库整理了 **MicroDuck 飞特版（HD-1910 舵机方案，MicroDuck-FT）** 的 SolidWorks 2025 参数化特征重建总装、全套通用 STEP 导出文件、配套曲面零位定位托架与零位支架，以及基于装配体 **配置 2** 导出的 ROS URDF 描述包（`microduck_ft_config2_description`）与核对文档。
 
 相比上游直接导出的高面数参考装配体，本仓库完成了关键结构件的原生特征重建、双舵盘与紧固件配合修订、材料等效密度配置，并通过 SW2URDF 1.6.1 导出并校验了完整的 15 自由度 URDF 模型。
 
@@ -30,10 +30,14 @@ microduck-ft-description/
 │   │   ├── MicroDuck-FT_重建总装.SLDASM            # 总装入口（默认核对配置 2）
 │   │   ├── MicroDuck_配置2材料.sldmat              # 配置 2 等效材料密度库
 │   │   ├── 子装配体/                               # 15 个子装配体（.SLDASM）
-│   │   └── 零件/                                   # 39 个零件（.SLDPRT）
-│   └── zero_fixture/                               # 曲面零位定位托架（免支撑 3D 打印）
+│   │   └── 零件/                                   # 41 个零件（.SLDPRT，含摄像头与激光测距模块）
+│   ├── step/                                       # 跨平台通用 STEP 模型导出（共 43 个 .step）
+│   │   ├── assembly/零件/                          # 41 个整机零件 .step
+│   │   └── zero_fixture/                           # 2 个曲面零位托架 .step
+│   └── zero_fixture/                               # 零位定位托架与校准支架
 │       ├── 01_头颈托架.SLDPRT / .stl
 │       ├── 02_躯干与双腿托架.SLDPRT / .stl
+│       ├── 0位支架.stp                             # 零位校准支架 STEP 模型
 │       ├── 头托曲面预览.png
 │       ├── 托架试装预览.png
 │       └── 打印与零位使用.txt
@@ -47,9 +51,11 @@ microduck-ft-description/
 
 ## SolidWorks 重建要点
 
-总装入口位于 [`cad/assembly/MicroDuck-FT_重建总装.SLDASM`](cad/assembly/MicroDuck-FT_重建总装.SLDASM)（SolidWorks 2025，配置 2 下解析 68 个活动零件实例、15 个子装配体、84 条活动配合，全部 77 条文件引用均收敛在 `cad/assembly/` 内部）。整套 CAD 体积由上游约 343 MB 精简至约 **36.4 MB**。
+总装入口位于 [`cad/assembly/MicroDuck-FT_重建总装.SLDASM`](cad/assembly/MicroDuck-FT_重建总装.SLDASM)（SolidWorks 2025，含 15 个子装配体、41 个零件文件，全部文件引用均收敛在 `cad/assembly/` 内部）。整套 SolidWorks 装配体体积由上游约 343 MB 精简至约 **37.0 MB**；同时在 [`cad/step/`](cad/step/) 下提供 41 个整机零件与 2 个零位托架的通用 STEP 导出（约 24.1 MB），便于跨 CAD 软件查看或切片加工。
 
-主要结构重建与修订项（详见证迹文档 [`docs/装配与干涉检查.txt`](docs/装配与干涉检查.txt) 与 [`docs/零件重建清单.csv`](docs/零件重建清单.csv)）：
+主要结构重建与修订项（初版基准详见证迹文档 [`docs/装配与干涉检查.txt`](docs/装配与干涉检查.txt) 与 [`docs/零件重建清单.csv`](docs/零件重建清单.csv)）：
+
+- **头部/躯干修订与传感器补全（2026-12-09 更新）**：修复 `07_头部下壳` 几何自相交问题，同步更新 `09_面部零件`、`17_左躯干壳`、`28_右躯干壳` 及对应子装配体与总装；新增 [`IMX219-77度摄像头.SLDPRT`](cad/assembly/零件/IMX219-77度摄像头.SLDPRT) 与 [`激光测距.SLDPRT`](cad/assembly/零件/激光测距.SLDPRT) 两个传感器零件，并补齐 [`cad/step/`](cad/step/) 全套 STEP 导出。
 
 - **双舵盘脚踝（04 / 05）**：采用飞特原版单/双舵盘模型（`HD-1910-c001-dan` / `HD-1910-c001-shuang`），原轴承侧修订为 4×M2×0.4 螺纹通孔及平底沉孔（沉孔底至舵盘座面 2.55 mm）。
 - **铝合金减重小腿（19）**：改用 3.0 mm 厚 6061-T6 主板，保留膝端定位与沉孔并恢复中央及两侧圆端减重通窗，较 4.8 mm 版本减重约 40%，与舵机静态干涉为 0 mm³。
@@ -94,9 +100,10 @@ URDF 由本机 SolidWorks to URDF Exporter 1.6.1 直接基于总装 **配置 2**
 | `jaw` | `jaw_soft` → `jaw` | `(0, 1, 0)` | `[0.0000, 0.5000]` | `+1.52` |
 
 > **关键注意事项**：
-> 1. **腿部零位偏角**：本版配置 2 零位下左右膝关节位于髋部正下方，与上游 Pollen/ROS 参考零位在髋俯仰与膝关节各相差约 **58.4°**（对同向关节可用 `q_ref ≈ q_export + 偏角` 换算）。
-> 2. **`head_pitch` 方向差异**：本版与 7 月飞特父代、12 月生产版一致，正轴为 `+Y`；若沿用 Pollen 5 月原生 URDF（`-Y`）的控制量，该轴需反号。
-> 3. **限位与实机标定**：URDF 中的限位、`effort`、`velocity` 沿用同代 ROS 参考值，未做机械硬限位实测；上机部署前请以实机编码器零点与舵机转向校准为准。
+> 1. **版本说明**：当前 URDF 基于 2026-12-07 基准总装（配置 2）导出并完成运动学/惯量校验，尚未包含 2026-12-09 新增的摄像头与激光测距独立 CAD 零件网格。
+> 2. **腿部零位偏角**：本版配置 2 零位下左右膝关节位于髋部正下方，与上游 Pollen/ROS 参考零位在髋俯仰与膝关节各相差约 **58.4°**（对同向关节可用 `q_ref ≈ q_export + 偏角` 换算）。
+> 3. **`head_pitch` 方向差异**：本版与 7 月飞特父代、12 月生产版一致，正轴为 `+Y`；若沿用 Pollen 5 月原生 URDF（`-Y`）的控制量，该轴需反号。
+> 4. **限位与实机标定**：URDF 中的限位、`effort`、`velocity` 沿用同代 ROS 参考值，未做机械硬限位实测；上机部署前请以实机编码器零点与舵机转向校准为准。
 
 ### 快速预览 URDF
 
@@ -133,6 +140,7 @@ robot.show()
 
 - **外包尺寸**：前段 `100.5 × 130 × 82.1 mm`，后段 `161 × 160 × 66.6 mm`，均可放入 220 × 220 mm 打印平台。
 - **打印建议**：毫米 1:1 导入，底板朝下免支撑打印；建议 0.20 mm 层高、4 道外壁、25% 填充。详见 [`cad/zero_fixture/打印与零位使用.txt`](cad/zero_fixture/打印与零位使用.txt)。
+- **通用 STEP 与零位支架**：两段托架的 STEP 模型位于 [`cad/step/zero_fixture/`](cad/step/zero_fixture/)；另附零位校准支架 [`cad/zero_fixture/0位支架.stp`](cad/zero_fixture/0位支架.stp)（2026-12-09 新增）。
 
 ---
 

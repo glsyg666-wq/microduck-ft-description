@@ -1,6 +1,6 @@
 # MicroDuck-FT 参数化 SolidWorks 重建与 URDF 描述包
 
-本仓库整理了 **MicroDuck 飞特版（HD-1910 舵机方案，MicroDuck-FT）** 的 SolidWorks 2025 参数化特征重建总装、全套通用 STEP 导出文件、配套曲面零位定位托架与零位支架，以及基于装配体 **配置 2** 导出的 ROS URDF 描述包（`microduck_ft_config2_description`）与核对文档。
+本仓库整理了 **MicroDuck 飞特版（HD-1910 舵机方案，MicroDuck-FT）** 的 SolidWorks 2025 参数化特征重建总装、全套通用 STEP 导出文件、零位校准支架，以及基于装配体 **配置 2** 导出的 ROS URDF 描述包（`microduck_ft_config2_description`）与核对文档。
 
 相比上游直接导出的高面数参考装配体，本仓库完成了关键结构件的原生特征重建、双舵盘与紧固件配合修订、材料等效密度配置，并通过 SW2URDF 1.6.1 导出并校验了完整的 15 自由度 URDF 模型。
 
@@ -31,16 +31,10 @@ microduck-ft-description/
 │   │   ├── MicroDuck_配置2材料.sldmat              # 配置 2 等效材料密度库
 │   │   ├── 子装配体/                               # 15 个子装配体（.SLDASM）
 │   │   └── 零件/                                   # 41 个零件（.SLDPRT，含摄像头与激光测距模块）
-│   ├── step/                                       # 跨平台通用 STEP 模型导出（共 43 个 .step）
-│   │   ├── assembly/零件/                          # 41 个整机零件 .step
-│   │   └── zero_fixture/                           # 2 个曲面零位托架 .step
-│   └── zero_fixture/                               # 零位定位托架与校准支架
-│       ├── 01_头颈托架.SLDPRT / .stl
-│       ├── 02_躯干与双腿托架.SLDPRT / .stl
-│       ├── 0位支架.stp                             # 零位校准支架 STEP 模型
-│       ├── 头托曲面预览.png
-│       ├── 托架试装预览.png
-│       └── 打印与零位使用.txt
+│   ├── step/                                       # 跨平台通用 STEP 模型导出（共 41 个 .step）
+│   │   └── assembly/零件/                          # 41 个整机零件 .step
+│   └── zero_fixture/                               # 零位校准支架
+│       └── 0位支架.stp                             # 最新一体化零位校准支架 STEP 模型
 └── docs/
     ├── 装配与干涉检查.txt                          # 重建总装配合、修订与静态干涉核查记录
     ├── 零件重建清单.csv                            # 38 项源零件重建状态与双向表面采样偏差清单
@@ -51,7 +45,7 @@ microduck-ft-description/
 
 ## SolidWorks 重建要点
 
-总装入口位于 [`cad/assembly/MicroDuck-FT_重建总装.SLDASM`](cad/assembly/MicroDuck-FT_重建总装.SLDASM)（SolidWorks 2025，含 15 个子装配体、41 个零件文件，全部文件引用均收敛在 `cad/assembly/` 内部）。整套 SolidWorks 装配体体积由上游约 343 MB 精简至约 **37.0 MB**；同时在 [`cad/step/`](cad/step/) 下提供 41 个整机零件与 2 个零位托架的通用 STEP 导出（约 24.1 MB），便于跨 CAD 软件查看或切片加工。
+总装入口位于 [`cad/assembly/MicroDuck-FT_重建总装.SLDASM`](cad/assembly/MicroDuck-FT_重建总装.SLDASM)（SolidWorks 2025，含 15 个子装配体、41 个零件文件，全部文件引用均收敛在 `cad/assembly/` 内部）。整套 SolidWorks 装配体体积由上游约 343 MB 精简至约 **37.0 MB**；同时在 [`cad/step/assembly/零件/`](cad/step/assembly/零件/) 下提供 41 个整机零件的通用 STEP 导出，便于跨 CAD 软件查看或切片加工。
 
 主要结构重建与修订项（初版基准详见证迹文档 [`docs/装配与干涉检查.txt`](docs/装配与干涉检查.txt) 与 [`docs/零件重建清单.csv`](docs/零件重建清单.csv)）：
 
@@ -134,17 +128,9 @@ robot.show()
 
 ---
 
-## 曲面零位定位托架（`cad/zero_fixture/`）
+## 零位校准支架（`cad/zero_fixture/`）
 
-配套提供基于配置 2 零位设计的两段式曲面定位托架（燕尾插接，名义零位下与整机及两段拼接干涉均为 0 mm³），用于舵机卸力后快速对准并标定零位。
-
-| 前段（头颈托架） | 整机试装预览 |
-| :---: | :---: |
-| ![头托曲面预览](cad/zero_fixture/头托曲面预览.png) | ![托架试装预览](cad/zero_fixture/托架试装预览.png) |
-
-- **外包尺寸**：前段 `100.5 × 130 × 82.1 mm`，后段 `161 × 160 × 66.6 mm`，均可放入 220 × 220 mm 打印平台。
-- **打印建议**：毫米 1:1 导入，底板朝下免支撑打印；建议 0.20 mm 层高、4 道外壁、25% 填充。详见 [`cad/zero_fixture/打印与零位使用.txt`](cad/zero_fixture/打印与零位使用.txt)。
-- **通用 STEP 与零位支架**：两段托架的 STEP 模型位于 [`cad/step/zero_fixture/`](cad/step/zero_fixture/)；另附零位校准支架 [`cad/zero_fixture/0位支架.stp`](cad/zero_fixture/0位支架.stp)（2026-12-09 新增）。
+- 零位校准支架 STEP 模型位于 [`cad/zero_fixture/0位支架.stp`](cad/zero_fixture/0位支架.stp)（SolidWorks 零件位于 [`cad/assembly/0位支架.stp.SLDPRT`](cad/assembly/0位支架.stp.SLDPRT)），用于舵机卸力后快速对准并标定零位。旧版两段式托架已从仓库移除。
 
 ---
 

@@ -25,3 +25,11 @@ log/
 # Local scratch & archives
 .work/
 *.zip
+
+# Legacy 2-piece zero fixtures (replaced by cad/zero_fixture/0位支架.stp)
+cad/zero_fixture/01_头颈托架.*
+cad/zero_fixture/02_躯干与双腿托架.*
+cad/zero_fixture/头托曲面预览.png
+cad/zero_fixture/托架试装预览.png
+cad/zero_fixture/打印与零位使用.txt
+cad/step/zero_fixture/

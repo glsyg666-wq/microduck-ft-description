@@ -33,3 +33,7 @@ cad/zero_fixture/头托曲面预览.png
 cad/zero_fixture/托架试装预览.png
 cad/zero_fixture/打印与零位使用.txt
 cad/step/zero_fixture/
+
+# Legacy trunk top cover (replaced by cad/assembly/零件/34_躯干上盖.SLDPRT)
+cad/assembly/零件/34_trunk_base_躯干上盖-FT1_保留.SLDPRT
+cad/step/assembly/零件/34_trunk_base_躯干上盖-FT1_保留.step
